@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Let's Build Your Platform | TaG Makes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #ED4EA6;
+    --teal: #71C9CB;
+    --bg: #F0F7F7;
+    --dark: #0D0D0D;
+    --card: #ffffff;
+    --border: #d8e8e8;
+    --gray: #6b8a8a;
+    --body: #2a3a3a;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Nunito Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--font-body);
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px; letter-spacing: 2px;
+    color: white; text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-tag {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); border: 1px solid #333;
+    padding: 4px 10px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 100px; }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 48px;
+    text-align: center;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 12px; display: block;
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 8vw, 72px);
+    line-height: 1; letter-spacing: 2px;
+    color: var(--dark); margin-bottom: 16px;
+  }
+  header h1 .glitch-word {
+    color: var(--pink);
+    position: relative; display: inline-block;
+  }
+  .subtitle {
+    font-family: var(--font-body);
+    font-size: 15px; color: var(--gray);
+    max-width: 520px; margin: 0 auto; line-height: 1.7;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    display: flex; gap: 6px; margin: 0 0 36px;
+    justify-content: center;
+  }
+  .progress-dot {
+    height: 4px; flex: 1; max-width: 80px;
+    background: var(--border); border-radius: 2px; transition: background 0.3s;
+  }
+  .progress-dot.active { background: var(--pink); }
+  .progress-dot.done { background: var(--teal); }
+
+  /* SECTIONS */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    padding: 40px;
+    margin-bottom: 20px;
+    display: none;
+    animation: fadeUp 0.35s ease;
+  }
+  .section.visible { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 6px; display: block;
+  }
+  .section h2 {
+    font-family: var(--font-display);
+    font-size: 32px; letter-spacing: 1px;
+    color: var(--dark); margin-bottom: 28px; line-height: 1.1;
+  }
+
+  /* FIELDS */
+  .field-group { margin-bottom: 24px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+
+  label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 8px;
+  }
+  label .req { color: var(--pink); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--body);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 15px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  select { cursor: pointer; }
+
+  .hint {
+    font-family: var(--font-mono);
+    font-size: 10px; color: var(--gray);
+    margin-top: 6px; line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+  /* RADIO / CHECK */
+  .radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item, .check-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 12px 16px; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .radio-item:hover { border-color: var(--pink); }
+  .check-item:hover { border-color: var(--teal); }
+  .radio-item input, .check-item input {
+    width: 16px; height: 16px; cursor: pointer; flex-shrink: 0;
+    accent-color: var(--pink);
+  }
+  .check-item input { accent-color: var(--teal); }
+  .radio-item label, .check-item label {
+    margin: 0; font-size: 14px; font-weight: 400;
+    text-transform: none; letter-spacing: 0;
+    color: var(--body); cursor: pointer;
+  }
+
+  /* BUDGET */
+  .budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .budget-pill {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 16px 10px; text-align: center; cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-mono); font-size: 10px; color: var(--gray);
+    letter-spacing: 1px;
+  }
+  .budget-pill:hover { border-color: var(--pink); color: var(--body); }
+  .budget-pill.selected {
+    border-color: var(--pink); color: var(--pink);
+    background: rgba(237,78,166,0.05);
+  }
+  .budget-pill .amount {
+    font-family: var(--font-display);
+    font-size: 20px; color: var(--dark);
+    display: block; margin-bottom: 4px; letter-spacing: 1px;
+  }
+  .budget-pill.selected .amount { color: var(--pink); }
+
+  /* SECRET BOX */
+  .secret-box {
+    border: 1px solid rgba(237,78,166,0.25);
+    border-left: 3px solid var(--pink);
+    background: rgba(237,78,166,0.03);
+    padding: 20px 24px; margin-bottom: 24px;
+  }
+  .secret-box .lock { font-size: 18px; margin-bottom: 8px; display: block; }
+  .secret-box p {
+    font-family: var(--font-body); font-size: 13px;
+    color: var(--gray); line-height: 1.7; margin-bottom: 14px;
+  }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 36px; gap: 12px;
+  }
+  .step-counter {
+    font-family: var(--font-mono);
+    font-size: 10px; color: var(--gray); letter-spacing: 1px;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 14px 28px; border: none; cursor: pointer;
+    transition: all 0.2s; border-radius: 0;
+  }
+  .btn-back {
+    background: transparent; color: var(--gray);
+    border: 1px solid var(--border);
+  }
+  .btn-back:hover { border-color: var(--gray); color: var(--body); }
+  .btn-next {
+    background: var(--dark); color: white; flex: 1; max-width: 200px;
+  }
+  .btn-next:hover { background: #222; }
+  .btn-submit {
+    background: var(--pink); color: white; flex: 1; max-width: 260px;
+    font-weight: 700;
+  }
+  .btn-submit:hover { background: #d63d92; }
+
+  .error-msg {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--pink); margin-top: 10px; display: none; letter-spacing: 1px;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none; text-align: center; padding: 80px 40px;
+    background: var(--card); border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    animation: fadeUp 0.4s ease;
+  }
+  .success-screen.visible { display: block; }
+  .success-icon { font-size: 44px; margin-bottom: 20px; }
+  .success-screen h2 {
+    font-family: var(--font-display);
+    font-size: 42px; letter-spacing: 2px; color: var(--dark);
+    margin-bottom: 14px;
+  }
+  .success-screen p { font-size: 14px; color: var(--gray); line-height: 1.8; }
+  .success-screen .contact-line {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--teal); margin-top: 20px; letter-spacing: 1px;
+  }
+
+  /* CHATBOT */
+  .chat-bubble { position: fixed; bottom: 24px; right: 24px; z-index: 100; }
+  .chat-toggle {
+    width: 58px; height: 58px; border-radius: 0;
+    background: var(--pink); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 4px 4px 0 var(--dark);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .chat-toggle:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--dark);
+  }
+
+  .chat-window {
+    position: absolute; bottom: 70px; right: 0;
+    width: 340px; max-height: 500px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--pink);
+    display: none; flex-direction: column; overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(13,13,13,0.15);
+    animation: fadeUp 0.3s ease;
+  }
+  .chat-window.open { display: flex; }
+
+  .chat-header {
+    background: var(--dark); padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-avatar {
+    width: 32px; height: 32px; background: var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .chat-header-text strong {
+    display: block; font-family: var(--font-display);
+    font-size: 16px; letter-spacing: 1px; color: white;
+  }
+  .chat-header-text span {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--teal); letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    max-height: 300px; background: var(--bg);
+  }
+  .msg {
+    max-width: 88%; padding: 10px 14px;
+    font-size: 13px; line-height: 1.5;
+  }
+  .msg.therese {
+    background: white; border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    color: var(--body); align-self: flex-start;
+  }
+  .msg.user {
+    background: var(--pink); color: white;
+    align-self: flex-end;
+  }
+  .msg.thinking {
+    background: white; border: 1px solid var(--border);
+    color: var(--gray); font-style: italic;
+    font-family: var(--font-mono); font-size: 11px;
+    align-self: flex-start;
+  }
+
+  .chat-input-row {
+    display: flex; gap: 0; border-top: 1px solid var(--border);
+  }
+  .chat-input-row input {
+    flex: 1; border: none; border-right: 1px solid var(--border);
+    background: white; font-size: 13px; padding: 12px 14px;
+    border-radius: 0;
+  }
+  .chat-input-row input:focus { border-color: var(--border); background: white; }
+  .chat-send {
+    background: var(--pink); border: none; color: white;
+    padding: 12px 16px; cursor: pointer; font-size: 16px;
+    transition: background 0.2s; border-radius: 0;
+  }
+  .chat-send:hover { background: #d63d92; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://tagmakessc.com" class="nav-logo">TaG <span>Makes</span></a>
+  <div class="nav-tag">Platform Build Intake</div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <span class="section-label">TaG Makes · Custom Platform Build</span>
+    <h1>Let's build your <span class="glitch-word">marketplace.</span></h1>
+    <p class="subtitle">Fill this out completely. The more detail you give, the more accurate your estimate — and the faster we move when we talk.</p>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-dot active" id="dot-0"></div>
+    <div class="progress-dot" id="dot-1"></div>
+    <div class="progress-dot" id="dot-2"></div>
+    <div class="progress-dot" id="dot-3"></div>
+    <div class="progress-dot" id="dot-4"></div>
+    <div class="progress-dot" id="dot-5"></div>
+  </div>
+
+  <!-- S0: About You -->
+  <div class="section visible" id="section-0">
+    <span class="section-num">01 · About You</span>
+    <h2>Who Are We Building This For?</h2>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" id="firstName" placeholder="Samantha" />
+      </div>
+      <div class="field-group">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" id="lastName" placeholder="Crocker" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="you@email.com" />
+      </div>
+      <div class="field-group">
+        <label>Phone <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="843-000-0000" />
+      </div>
+    </div>
+    <div class="field-group">
+      <label>City / Location <span class="req">*</span></label>
+      <input type="text" id="location" placeholder="Goose Creek, SC" />
+    </div>
+    <div class="field-group">
+      <label>Do you have a business name for this platform yet?</label>
+      <input type="text" id="bizName" placeholder="Or describe what you're thinking..." />
+    </div>
+
+    <div class="nav-row">
+      <span class="step-counter">Step 1 of 6</span>
+      <button class="btn btn-next" onclick="nextSection(0)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S1: Vision -->
+  <div class="section" id="section-1">
+    <span class="section-num">02 · The Vision</span>
+    <h2>What Are You Building?</h2>
+
+    <div class="field-group">
+      <label>Describe your platform in your own words <span class="req">*</span></label>
+      <textarea id="vision" placeholder="Think Angie's List but for hair stylists — stylists pay to be listed, clients can find and book them, and there are premium tiers for stylists who want to stand out..."></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Who is the primary audience at launch? <span class="req">*</span></label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="audience" id="a1" value="Stylists only — build supply side first" /><label for="a1">Stylists only — build the supply side first</label></div>
+        <div class="radio-item"><input type="radio" name="audience" id="a2" value="Clients only — build demand first" /><label for="a2">Clients only — build demand first</label></div>
+        <div class="radio-item"><input type="radio" name="audience" id="a3" value="Both sides at launch" /><label for="a3">Both sides at launch</label></div>
+        <div class="radio-item"><input type="radio" name="audience" id="a4" value="Not sure yet" /><label for="a4">Not sure yet</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Geographic scope at launch <span class="req">*</span></label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="geo" id="g1" value="Local — one city or area first" /><label for="g1">Local — one city or area first</label></div>
+        <div class="radio-item"><input type="radio" name="geo" id="g2" value="Statewide" /><label for="g2">Statewide</label></div>
+        <div class="radio-item"><input type="radio" name="geo" id="g3" value="National from day one" /><label for="g3">National from day one</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Where do you want this to be in 3 years?</label>
+      <textarea id="threeYear" placeholder="E.g. the go-to directory for stylists in the Southeast, growing nationally..."></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="prevSection(1)">← Back</button>
+      <span class="step-counter">Step 2 of 6</span>
+      <button class="btn btn-next" onclick="nextSection(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S2: Secret Idea -->
+  <div class="section" id="section-2">
+    <span class="section-num">03 · The Differentiator</span>
+    <h2>What Makes This Wildly Different?</h2>
+
+    <div class="secret-box">
+      <span class="lock">🔒</span>
+      <p>You mentioned you have a unique idea that makes this platform stand out. You don't have to share every detail — but the more you describe it, the more accurately I can scope and price the build. Everything here is confidential between you and me.</p>
+      <p>Break it down into capabilities as best you can. What does it <em>do</em> that nothing else does?</p>
+      <textarea id="secretIdea" style="min-height:120px;margin-top:4px;" placeholder="Describe the concept, the feature, or the experience — even roughly. 'It's kind of like X but for stylists who...' works great."></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Has this idea been built anywhere else that you know of?</label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="existing" id="e1" value="No — I believe it is unique" /><label for="e1">No, I believe it's unique</label></div>
+        <div class="radio-item"><input type="radio" name="existing" id="e2" value="Similar things exist but not exactly this" /><label for="e2">Similar things exist but not exactly this</label></div>
+        <div class="radio-item"><input type="radio" name="existing" id="e3" value="Not sure" /><label for="e3">Not sure</label></div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="prevSection(2)">← Back</button>
+      <span class="step-counter">Step 3 of 6</span>
+      <button class="btn btn-next" onclick="nextSection(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S3: Features -->
+  <div class="section" id="section-3">
+    <span class="section-num">04 · Features & Functionality</span>
+    <h2>What Does This Platform Actually Do?</h2>
+
+    <div class="field-group">
+      <label>Stylist profiles — what should they include? <span class="req">*</span></label>
+      <div class="check-group">
+        <div class="check-item"><input type="checkbox" id="f1" value="Photo gallery / portfolio" /><label for="f1">Photo gallery / portfolio</label></div>
+        <div class="check-item"><input type="checkbox" id="f2" value="Bio and specialties" /><label for="f2">Bio and specialties</label></div>
+        <div class="check-item"><input type="checkbox" id="f3" value="Direct booking link (their existing system)" /><label for="f3">Direct booking link (links to their existing booking system)</label></div>
+        <div class="check-item"><input type="checkbox" id="f4" value="Built-in booking calendar on the platform" /><label for="f4">Built-in booking calendar (booking happens ON the platform)</label></div>
+        <div class="check-item"><input type="checkbox" id="f5" value="Client reviews / ratings" /><label for="f5">Client reviews / ratings</label></div>
+        <div class="check-item"><input type="checkbox" id="f6" value="Price list / services menu" /><label for="f6">Price list / services menu</label></div>
+        <div class="check-item"><input type="checkbox" id="f7" value="Interview / featured spotlight content" /><label for="f7">Interview / featured spotlight content</label></div>
+        <div class="check-item"><input type="checkbox" id="f8" value="Video embed" /><label for="f8">Video embed</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>What does the interview / highlight feature look like? <span class="req">*</span></label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="highlight" id="h1" value="Written Q&A on their profile page" /><label for="h1">Written Q&A on their profile page</label></div>
+        <div class="radio-item"><input type="radio" name="highlight" id="h2" value="Featured blog/editorial post on the platform" /><label for="h2">Featured blog / editorial post on the platform</label></div>
+        <div class="radio-item"><input type="radio" name="highlight" id="h3" value="Video interview embed" /><label for="h3">Video interview embed</label></div>
+        <div class="radio-item"><input type="radio" name="highlight" id="h4" value="Haven't defined this yet" /><label for="h4">Haven't defined this yet</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Does the client-facing search side need anything specific?</label>
+      <textarea id="clientSide" placeholder="E.g. search by specialty, location, price range, hair type, vibe..."></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="prevSection(3)">← Back</button>
+      <span class="step-counter">Step 4 of 6</span>
+      <button class="btn btn-next" onclick="nextSection(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S4: Revenue -->
+  <div class="section" id="section-4">
+    <span class="section-num">05 · Revenue Model</span>
+    <h2>How Does This Make Money?</h2>
+
+    <div class="field-group">
+      <label>Which pricing models do you want to offer stylists? <span class="req">*</span></label>
+      <div class="check-group">
+        <div class="check-item"><input type="checkbox" id="r1" value="Monthly subscription" /><label for="r1">Monthly subscription</label></div>
+        <div class="check-item"><input type="checkbox" id="r2" value="Annual subscription (discounted)" /><label for="r2">Annual subscription (discounted)</label></div>
+        <div class="check-item"><input type="checkbox" id="r3" value="One-time listing fee" /><label for="r3">One-time listing fee</label></div>
+        <div class="check-item"><input type="checkbox" id="r4" value="Pay-per-lead or commission on bookings" /><label for="r4">Pay-per-lead or commission on bookings</label></div>
+        <div class="check-item"><input type="checkbox" id="r5" value="Tiered plans — basic free listing vs paid premium" /><label for="r5">Tiered plans — basic free listing vs paid premium</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Premium add-ons you're considering?</label>
+      <div class="check-group">
+        <div class="check-item"><input type="checkbox" id="p1" value="Featured / highlighted profile placement" /><label for="p1">Featured / highlighted profile placement</label></div>
+        <div class="check-item"><input type="checkbox" id="p2" value="Interview or editorial spotlight" /><label for="p2">Interview or editorial spotlight</label></div>
+        <div class="check-item"><input type="checkbox" id="p3" value="Top of search results in their category" /><label for="p3">Top of search results in their category</label></div>
+        <div class="check-item"><input type="checkbox" id="p4" value="Badge or verified status" /><label for="p4">Badge or verified status</label></div>
+        <div class="check-item"><input type="checkbox" id="p5" value="Social media promotion from platform account" /><label for="p5">Social media promotion from the platform account</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Do you have pricing in mind yet?</label>
+      <textarea id="pricingIdeas" placeholder="Even rough ranges help — e.g. maybe $29-49/mo for basic, $99/mo for featured..."></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Any other revenue ideas?</label>
+      <textarea id="otherRevenue" placeholder="Advertising, brand partnerships, events, education content..."></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="prevSection(4)">← Back</button>
+      <span class="step-counter">Step 5 of 6</span>
+      <button class="btn btn-next" onclick="nextSection(4)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S5: Build -->
+  <div class="section" id="section-5">
+    <span class="section-num">06 · The Build</span>
+    <h2>Let's Talk Logistics.</h2>
+
+    <div class="field-group">
+      <label>Do you have a domain name yet?</label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="domain" id="d1" value="Yes" /><label for="d1">Yes</label></div>
+        <div class="radio-item"><input type="radio" name="domain" id="d2" value="No — need help choosing one" /><label for="d2">No, need help choosing one</label></div>
+        <div class="radio-item"><input type="radio" name="domain" id="d3" value="Not yet but I have names in mind" /><label for="d3">Not yet but I have names in mind</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>If yes, what's the domain?</label>
+      <input type="text" id="domainName" placeholder="yourdomain.com" />
+    </div>
+
+    <div class="field-group">
+      <label>When do you want to launch? <span class="req">*</span></label>
+      <div class="radio-group">
+        <div class="radio-item"><input type="radio" name="timeline" id="t1" value="ASAP — within 60 days" /><label for="t1">ASAP — within 60 days</label></div>
+        <div class="radio-item"><input type="radio" name="timeline" id="t2" value="3 to 6 months" /><label for="t2">3 to 6 months</label></div>
+        <div class="radio-item"><input type="radio" name="timeline" id="t3" value="6 to 12 months" /><label for="t3">6 to 12 months</label></div>
+        <div class="radio-item"><input type="radio" name="timeline" id="t4" value="Flexible — right over fast" /><label for="t4">Flexible — I want it right more than fast</label></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Budget range <span class="req">*</span></label>
+      <p class="hint" style="margin-bottom:14px;">Platform builds like this typically start around $8,000 and scale with complexity. Select what feels realistic.</p>
+      <div class="budget-grid" id="budgetGrid">
+        <div class="budget-pill" onclick="selectBudget(this,'Under $5K')"><span class="amount">Under $5K</span>MVP / bare bones</div>
+        <div class="budget-pill" onclick="selectBudget(this,'$5K–$10K')"><span class="amount">$5K–$10K</span>Solid foundation</div>
+        <div class="budget-pill" onclick="selectBudget(this,'$10K–$20K')"><span class="amount">$10K–$20K</span>Full featured</div>
+        <div class="budget-pill" onclick="selectBudget(this,'$20K+')"><span class="amount">$20K+</span>Go big</div>
+        <div class="budget-pill" onclick="selectBudget(this,'Not sure — tell me what it costs')"><span class="amount">?</span>Tell me what it costs</div>
+      </div>
+      <input type="hidden" id="budget" />
+    </div>
+
+    <div class="field-group">
+      <label>Anything else I should know?</label>
+      <textarea id="anything" placeholder="Partnerships you're exploring, competitors you've researched, concerns, questions about how this works..."></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="prevSection(5)">← Back</button>
+      <span class="step-counter">Step 6 of 6</span>
+      <button class="btn btn-submit" onclick="submitForm()">Submit &amp; Let's Talk 🚀</button>
+    </div>
+    <div class="error-msg" id="submitError">Something went wrong. Email therese@tagmakessc.com directly.</div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🎉</div>
+    <h2>You're In. Let's Build.</h2>
+    <p>Therese has everything she needs to put together a real estimate.<br>Expect a reply within one business day — probably faster.</p>
+    <p class="contact-line">therese@tagmakessc.com · 843-608-8724</p>
+  </div>
+</div>
+
+<!-- Ask Therese Chatbot -->
+<div class="chat-bubble">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">👩‍💻</div>
+      <div class="chat-header-text">
+        <strong>Ask Therese</strong>
+        <span>Online · Answers in seconds</span>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg therese">Hey! I'm Therese. Fill out the form and ask me anything along the way — about the build process, what things cost, how platforms like this work. I'm right here. 👋</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="chat-send" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()" id="chatToggle">💬</button>
+</div>
+
+<script>
+  let currentSection = 0;
+
+  function updateProgress(cur) {
+    for (let i = 0; i < 6; i++) {
+      const d = document.getElementById('dot-' + i);
+      d.classList.remove('active','done');
+      if (i < cur) d.classList.add('done');
+      else if (i === cur) d.classList.add('active');
+    }
+  }
+
+  function nextSection(cur) {
+    if (!validate(cur)) return;
+    document.getElementById('section-' + cur).classList.remove('visible');
+    currentSection = cur + 1;
+    document.getElementById('section-' + currentSection).classList.add('visible');
+    updateProgress(currentSection);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevSection(cur) {
+    document.getElementById('section-' + cur).classList.remove('visible');
+    currentSection = cur - 1;
+    document.getElementById('section-' + currentSection).classList.add('visible');
+    updateProgress(currentSection);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validate(idx) {
+    if (idx === 0) {
+      if (!v('firstName') || !v('lastName') || !v('email') || !v('phone') || !v('location')) {
+        alert('Please fill in all required fields before continuing.'); return false;
+      }
+    }
+    if (idx === 1) {
+      if (!v('vision') || !document.querySelector('input[name="audience"]:checked') || !document.querySelector('input[name="geo"]:checked')) {
+        alert('Please complete all required fields in this section.'); return false;
+      }
+    }
+    if (idx === 3) {
+      if (!document.querySelector('input[name="highlight"]:checked')) {
+        alert('Please select what the highlight/interview feature looks like.'); return false;
+      }
+    }
+    if (idx === 5) {
+      if (!document.querySelector('input[name="timeline"]:checked') || !document.getElementById('budget').value) {
+        alert('Please select a timeline and budget range.'); return false;
+      }
+    }
+    return true;
+  }
+
+  function v(id) { return document.getElementById(id).value.trim(); }
+
+  function selectBudget(el, val) {
+    document.querySelectorAll('.budget-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('budget').value = val;
+  }
+
+  function checks(prefix) {
+    return Array.from(document.querySelectorAll('input[type="checkbox"][id^="' + prefix + '"]:checked'))
+      .map(c => c.value).join(', ');
+  }
+
+  async function submitForm() {
+    const data = {
+      access_key: 'db3c6a0c-b580-4d56-95e6-85a4dad39437',
+      subject: 'New Platform Build Intake — ' + v('firstName') + ' ' + v('lastName'),
+      from_name: 'TaG Makes Platform Intake',
+      name: v('firstName') + ' ' + v('lastName'),
+      email: v('email'),
+      phone: v('phone'),
+      location: v('location'),
+      business_name: v('bizName'),
+      vision: v('vision'),
+      audience: document.querySelector('input[name="audience"]:checked')?.value || '',
+      geo_scope: document.querySelector('input[name="geo"]:checked')?.value || '',
+      three_year: v('threeYear'),
+      secret_idea: v('secretIdea'),
+      existing_market: document.querySelector('input[name="existing"]:checked')?.value || '',
+      profile_features: checks('f'),
+      highlight_type: document.querySelector('input[name="highlight"]:checked')?.value || '',
+      client_side_needs: v('clientSide'),
+      revenue_models: checks('r'),
+      premium_addons: checks('p'),
+      pricing_ideas: v('pricingIdeas'),
+      other_revenue: v('otherRevenue'),
+      has_domain: document.querySelector('input[name="domain"]:checked')?.value || '',
+      domain_name: v('domainName'),
+      timeline: document.querySelector('input[name="timeline"]:checked')?.value || '',
+      budget: document.getElementById('budget').value,
+      anything_else: v('anything')
+    };
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('section-5').classList.remove('visible');
+        document.getElementById('progressWrap').style.display = 'none';
+        document.getElementById('successScreen').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('submitError').style.display = 'block';
+      }
+    } catch(e) {
+      document.getElementById('submitError').style.display = 'block';
+    }
+  }
+
+  // Chatbot
+  let chatOpen = false;
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+    document.getElementById('chatToggle').textContent = chatOpen ? '✕' : '💬';
+  }
+
+  async function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    addMsg(msg, 'user');
+    addMsg('Thinking...', 'thinking', 'thinkingMsg');
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: `You are Therese Grittner, founder of TaG Makes in Charleston SC. You built ARO Index, a live SaaS platform tracking how consistently local businesses get recommended by AI models. You are now talking to Samantha, a warm prospect who wants to build a marketplace platform for hair stylists similar to Angie's List. She is filling out your intake form right now.
+
+Personality: Direct, warm, encouraging, no fluff. Real sentences, not bullet lists. Short responses. You celebrate good ideas. You have built real platforms yourself as a solo founder using Cloudflare Workers, Supabase, Stripe, and Cloudflare Pages.
+
+Answer questions about: the build process, realistic costs, timelines, tech stack, marketplace mechanics, monetization strategies, what Therese needs to scope the project accurately. Be honest about complexity. Keep responses under 100 words. Never use em dashes.`,
+          messages: [{ role: 'user', content: msg }]
+        })
+      });
+      const json = await res.json();
+      document.getElementById('thinkingMsg')?.remove();
+      addMsg(json.content?.[0]?.text || 'Something went sideways. Email therese@tagmakessc.com', 'therese');
+    } catch(e) {
+      document.getElementById('thinkingMsg')?.remove();
+      addMsg('Something went sideways. Email me: therese@tagmakessc.com', 'therese');
+    }
+  }
+
+  function addMsg(text, type, id) {
+    const msgs = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + type;
+    if (id) div.id = id;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>
