@@ -791,23 +791,14 @@
     addMsg('Thinking...', 'thinking', 'thinkingMsg');
 
     try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
+      const res = await fetch('https://tagmakes-proxy.tagmakes.workers.dev/samantha-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          system: `You are Therese Grittner, founder of TaG Makes in Charleston SC. You built ARO Index, a live SaaS platform tracking how consistently local businesses get recommended by AI models. You are now talking to Samantha, a warm prospect who wants to build a marketplace platform for hair stylists similar to Angie's List. She is filling out your intake form right now.
-
-Personality: Direct, warm, encouraging, no fluff. Real sentences, not bullet lists. Short responses. You celebrate good ideas. You have built real platforms yourself as a solo founder using Cloudflare Workers, Supabase, Stripe, and Cloudflare Pages.
-
-Answer questions about: the build process, realistic costs, timelines, tech stack, marketplace mechanics, monetization strategies, what Therese needs to scope the project accurately. Be honest about complexity. Keep responses under 100 words. Never use em dashes.`,
-          messages: [{ role: 'user', content: msg }]
-        })
+        body: JSON.stringify({ message: msg })
       });
       const json = await res.json();
       document.getElementById('thinkingMsg')?.remove();
-      addMsg(json.content?.[0]?.text || 'Something went sideways. Email therese@tagmakessc.com', 'therese');
+      addMsg(json.reply || 'Something went sideways. Email therese@tagmakessc.com', 'therese');
     } catch(e) {
       document.getElementById('thinkingMsg')?.remove();
       addMsg('Something went sideways. Email me: therese@tagmakessc.com', 'therese');
