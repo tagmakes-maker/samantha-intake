@@ -729,9 +729,6 @@
 
   async function submitForm() {
     const data = {
-      access_key: 'db3c6a0c-b580-4d56-95e6-85a4dad39437',
-      subject: 'New Platform Build Intake — ' + v('firstName') + ' ' + v('lastName'),
-      from_name: 'TaG Makes Platform Intake',
       name: v('firstName') + ' ' + v('lastName'),
       email: v('email'),
       phone: v('phone'),
@@ -758,13 +755,13 @@
     };
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('https://tagmakes-proxy.tagmakes.workers.dev/platform-intake', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
       const result = await res.json();
-      if (result.success) {
+      if (result.ok) {
         document.getElementById('section-5').classList.remove('visible');
         document.getElementById('progressWrap').style.display = 'none';
         document.getElementById('successScreen').classList.add('visible');
